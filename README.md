@@ -1,37 +1,3 @@
-## Project Visualisations
-
-### 1. Model Performance Comparison
-
-![Model Comparison](images/model_comparison.png)
-
-### 2. Confusion Matrices
-
-![Confusion Matrices](images/confusion_matrix.png)
-
-### 3. ROC Curve Analysis
-
-![ROC Curves](images/roc_curves.png)
-
-### 4. Optimal Cluster Selection
-
-![Elbow and Silhouette Analysis](images/elbow_silhouette.png)
-
-### 5. Hierarchical Clustering
-
-![Dendrogram](images/dendrogram.png)
-
-### 6. PCA Cluster Visualisation
-
-![PCA Clusters](images/pca_clusters.png)
-
-### 7. Random Forest Feature Importance
-
-![Feature Importance](images/feature_importance.png)
-
-### 8. Explainable AI (SHAP)
-
-![SHAP Summary](images/shap_summary.png)
-
 # Mental Health Analysis and Depression Prediction
 
 An academic machine learning project exploring workplace mental health patterns and depression classification through supervised and unsupervised learning techniques.
@@ -43,9 +9,9 @@ An academic machine learning project exploring workplace mental health patterns 
 
 ## Project Overview
 
-This project applies machine learning techniques to explore workplace mental health patterns, identify potential associated factors, and evaluate depression classification models.
+This project applies machine learning techniques to explore workplace mental health patterns, identify associated factors, and evaluate depression classification models.
 
-The project combines supervised learning, unsupervised learning, statistical analysis, and explainable AI.
+The project combines supervised learning, unsupervised learning, exploratory data analysis, and explainable artificial intelligence (XAI).
 
 ## Project Highlights
 
@@ -55,7 +21,8 @@ The project combines supervised learning, unsupervised learning, statistical ana
 | Supervised Learning Models | 4 |
 | Clustering Algorithms | 2 |
 | Best Performing Model by F1-score | SVM (RBF Kernel) |
-| Reported Best Accuracy | 97.08% |
+| Best Test Accuracy | 97.08% |
+| Best Test F1-Score | 86.36% |
 | Class Imbalance Technique | SMOTE |
 | Dimensionality Reduction | PCA |
 | Model Explainability | SHAP |
@@ -65,7 +32,7 @@ The project combines supervised learning, unsupervised learning, statistical ana
 - Explore workplace mental health patterns.
 - Identify clusters based on workplace support and mental health indicators.
 - Develop and compare depression classification models.
-- Address class imbalance through SMOTE.
+- Address class imbalance using SMOTE.
 - Evaluate model performance using multiple classification metrics.
 - Investigate influential features through explainable AI.
 
@@ -101,9 +68,12 @@ Source: [Mental Health in Tech Survey – 5K Responses](https://www.kaggle.com/d
 - Columns: 11
 - Purpose: Supervised learning
 - Target variable: Depression
-- Source: Kaggle (original dataset URL pending verification)
+
+Source: [Depression Professional Dataset](https://www.kaggle.com/datasets/ikynahidwin/depression-professional-dataset)
 
 The datasets are analysed separately for their respective machine learning tasks.
+
+Dataset source links should be verified against the original downloaded files. The datasets are not redistributed in this repository.
 
 ## Project Workflow
 
@@ -151,48 +121,115 @@ The datasets are analysed separately for their respective machine learning tasks
 | K-Means | 3 | 0.1230 |
 | Hierarchical Clustering | 3 | 0.1565 |
 
-The results indicate weak cluster separation. The identified groups represent exploratory patterns rather than clinically validated mental health categories.
+Three clusters were selected for exploratory analysis. However, the silhouette score peaked at K=4 for K-Means, and the overall low silhouette scores indicate weak cluster separation.
+
+Further investigation is required to establish the most appropriate number of clusters. The identified groups represent exploratory patterns rather than clinically validated mental health categories.
+
+### Optimal Cluster Selection
+
+![Elbow Method and Silhouette Score](images/elbow_silhouette.png)
+
+### Hierarchical Clustering Dendrogram
+
+![Hierarchical Clustering](images/dendrogram.png)
+
+### PCA Cluster Visualisation
+
+![PCA Cluster Visualisation](images/pca_clusters.png)
 
 ## Supervised Learning
 
-### Models
+### Classification Models
 
 - Logistic Regression
 - Decision Tree
 - Random Forest
 - Support Vector Machine (SVM)
 
-### Reported Model Performance
+### Model Performance
+
+The following results were obtained from the latest notebook execution using the held-out test dataset.
 
 | Model | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
 | Logistic Regression | 95.38% | 68.33% | 100.00% | 81.19% | 99.90% |
 | Decision Tree | 90.02% | 50.00% | 65.85% | 56.84% | 87.69% |
-| Random Forest | 94.89% | 79.41% | 65.85% | 72.00% | 98.91% |
+| Random Forest | 95.86% | 83.33% | 73.17% | 77.92% | 98.75% |
 | SVM (RBF) | 97.08% | 80.85% | 92.68% | 86.36% | 99.45% |
+
+### Model Performance Comparison
+
+![Model Performance Comparison](images/model_comparison.png)
+
+### Confusion Matrices
+
+![Confusion Matrices](images/confusion_matrix.png)
+
+### ROC Curve Analysis
+
+![ROC Curves](images/roc_curves.png)
 
 ### Best Performing Model
 
-Support Vector Machine (RBF Kernel) achieved the highest reported accuracy and F1-score.
+Support Vector Machine (RBF Kernel) achieved the highest test accuracy and F1-score among the four evaluated models.
 
-- Accuracy: 97.08%
-- Precision: 80.85%
-- Recall: 92.68%
-- F1-Score: 86.36%
-- ROC-AUC: 99.45%
+| Evaluation Metric | Result |
+|---|---:|
+| Accuracy | 97.08% |
+| Precision | 80.85% |
+| Recall | 92.68% |
+| F1-Score | 86.36% |
+| ROC-AUC | 99.45% |
+
+Logistic Regression achieved the highest recall and ROC-AUC, while Random Forest achieved the highest precision.
 
 These results represent academic test-set performance and have not been independently or clinically validated.
 
 ## Model Explainability
 
-The project explores feature importance using:
+The project investigates the contribution of demographic, occupational, lifestyle, and mental health-related features to model predictions.
 
-- Random Forest Feature Importance
-- SHAP Summary Analysis
+### Random Forest Feature Importance
 
-The analysis examines the contribution of demographic, occupational, lifestyle, and mental health-related features to model predictions.
+![Random Forest Feature Importance](images/feature_importance.png)
 
-Feature importance does not establish causation.
+### SHAP Summary Analysis
+
+![SHAP Summary Plot](images/shap_summary.png)
+
+Age, work pressure, suicidal thoughts, job satisfaction, and financial stress were among the influential features identified by the models.
+
+Feature importance reflects model behaviour and does not establish causation or clinical risk factors.
+
+## Key Findings
+
+- SVM achieved the highest test accuracy and F1-score.
+- Logistic Regression achieved 100% recall on the held-out test dataset.
+- Random Forest achieved the highest precision among the evaluated models.
+- Clustering revealed exploratory workplace mental health patterns, although cluster separation was weak.
+- SHAP and Random Forest feature importance provided insights into model behaviour.
+- External validation is required before considering any real-world application.
+
+## Repository Structure
+
+```text
+mental-health-depression-prediction/
+│
+├── images/
+│   ├── elbow_silhouette.png
+│   ├── dendrogram.png
+│   ├── pca_clusters.png
+│   ├── model_comparison.png
+│   ├── confusion_matrix.png
+│   ├── roc_curves.png
+│   ├── feature_importance.png
+│   └── shap_summary.png
+│
+├── mental_health_depression_ML_fixed.ipynb
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
 ## Installation and Usage
 
@@ -218,9 +255,14 @@ pip install -r requirements.txt
 
 ### 4. Prepare the datasets
 
-Obtain both datasets from their original sources.
+Download the two datasets from their original sources.
 
-Place the datasets in the expected Dataset directory and adjust the relative paths in the notebook if necessary.
+Place the following files alongside the notebook:
+
+- mental_health_tech.csv
+- Depression_Professional_Dataset.csv
+
+Check that the dataset paths in the notebook match the actual file locations.
 
 ### 5. Launch Jupyter Notebook
 
@@ -237,8 +279,20 @@ Open `mental_health_depression_ML_fixed.ipynb` and run the cells sequentially.
 - Class imbalance in the classification dataset.
 - Weak separation between identified clusters.
 - Potential bias in self-reported information.
+- Cross-sectional data without temporal information.
+- Cross-validation performed on previously SMOTE-resampled data may produce optimistic validation scores.
 - No external clinical validation.
 - Limited generalisability to other populations.
+
+## Future Improvements
+
+- Evaluate additional machine learning algorithms.
+- Perform hyperparameter optimisation.
+- Apply SMOTE within each cross-validation fold using a pipeline.
+- Investigate alternative clustering approaches.
+- Evaluate model fairness across demographic groups.
+- Validate model performance using independent datasets.
+- Improve reproducibility through fully versioned dependencies.
 
 ## Ethical Considerations
 
@@ -258,12 +312,14 @@ Mental health information must be handled with appropriate privacy, confidential
 
 ## Project Contributors
 
-- May Mon Ko Ko — Data Preprocessing
-- Htet Htet Nweni Kyaw — Report Writing and Presentation
-- Min Khant Maung — Supervised Learning
-- Aung Zay Yan Phyo — Supervised Learning
-- Syed Aliff Hilmi Bin Syed Abd Khadir — Unsupervised Learning
+| Contributor | Contribution |
+|---|---|
+| May Mon Ko Ko | Data Preprocessing |
+| Htet Htet Nweni Kyaw | Report Writing and Presentation |
+| Min Khant Maung | Supervised Learning |
+| Aung Zay Yan Phyo | Supervised Learning |
+| Syed Aliff Hilmi Bin Syed Abd Khadir | Unsupervised Learning |
 
 ## Acknowledgements
 
-Special thanks to the original dataset creators, Kaggle, and the open-source Python machine learning community.
+Special thanks to the original dataset creators, Kaggle, Albukhary International University, and the open-source Python machine learning community.
