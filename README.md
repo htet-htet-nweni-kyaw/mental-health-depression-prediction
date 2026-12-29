@@ -1,3 +1,37 @@
+## Project Visualisations
+
+### 1. Model Performance Comparison
+
+![Model Comparison](images/model_comparison.png)
+
+### 2. Confusion Matrices
+
+![Confusion Matrices](images/confusion_matrix.png)
+
+### 3. ROC Curve Analysis
+
+![ROC Curves](images/roc_curves.png)
+
+### 4. Optimal Cluster Selection
+
+![Elbow and Silhouette Analysis](images/elbow_silhouette.png)
+
+### 5. Hierarchical Clustering
+
+![Dendrogram](images/dendrogram.png)
+
+### 6. PCA Cluster Visualisation
+
+![PCA Clusters](images/pca_clusters.png)
+
+### 7. Random Forest Feature Importance
+
+![Feature Importance](images/feature_importance.png)
+
+### 8. Explainable AI (SHAP)
+
+![SHAP Summary](images/shap_summary.png)
+
 # Mental Health Analysis and Depression Prediction
 
 An academic machine learning project exploring workplace mental health patterns and depression classification through supervised and unsupervised learning techniques.
